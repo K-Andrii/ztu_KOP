@@ -1,9 +1,5 @@
-import Dashboard from "./pages/Dashboard/Dashboard.jsx";
+import Dashboard from '@/pages/Dashboard/Dashboard.jsx';
 
 export default function App() {
-  return (
-    <>
-      <Dashboard />
-    </>
-  );
+  return <Dashboard />;
 }

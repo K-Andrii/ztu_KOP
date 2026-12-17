@@ -1,4 +1,4 @@
-import styles from "./KpiCard.module.css";
+import styles from './KpiCard.module.css';
 
 export default function KpiCard({ title, value, trend }) {
   return (
