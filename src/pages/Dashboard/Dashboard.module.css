@@ -1,20 +1,20 @@
 .dashboard {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .kpiSection {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px;
+  gap: var(--space-5);
+  padding: var(--space-5);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-secondary);
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+    background-color var(--transition-base),
+    border-color var(--transition-base);
 }
 
 .tableSection {

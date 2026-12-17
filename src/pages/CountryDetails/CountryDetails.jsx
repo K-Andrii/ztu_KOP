@@ -5,9 +5,12 @@ import {
   useGetCountryByNameQuery,
   useGetCountryHistoryQuery,
 } from '@/api/diseaseApi.js';
-import KpiCard from '@/components/KpiCard/KpiCard.jsx';
-import QueryStatus from '@/components/QueryStatus/QueryStatus.jsx';
-import StatsChart from '@/components/StatsChart/StatsChart.jsx';
+import Badge from '@/components/atoms/Badge/Badge.jsx';
+import Button from '@/components/atoms/Button/Button.jsx';
+import Card from '@/components/atoms/Card/Card.jsx';
+import KpiCard from '@/components/molecules/KpiCard/KpiCard.jsx';
+import QueryStatus from '@/components/molecules/QueryStatus/QueryStatus.jsx';
+import StatsChart from '@/components/organisms/StatsChart/StatsChart.jsx';
 import { HISTORICAL_DAYS, HISTORICAL_SERIES } from '@/constants/chart.js';
 import { ROUTES } from '@/constants/routes.js';
 import { buildHistoricalChartData } from '@/helpers/chartHelpers.js';
@@ -74,7 +77,8 @@ export default function CountryDetails() {
   if (error?.status === 404 || !country) {
     return (
       <div className={styles.page}>
-        <section className={styles.notFoundBox}>
+        <Card padding="lg" className={styles.notFoundBox}>
+          <Badge variant="danger">404</Badge>
           <h1 className={styles.notFoundTitle}>Країну не знайдено</h1>
           <p className={styles.notFoundText}>
             Дані для запитаної країни відсутні у базі disease.sh.
@@ -82,7 +86,7 @@ export default function CountryDetails() {
           <Link to={ROUTES.HOME} className={styles.primaryLink}>
             Назад до дашборду
           </Link>
-        </section>
+        </Card>
       </div>
     );
   }
@@ -111,9 +115,7 @@ export default function CountryDetails() {
     );
   }
 
-  const favoriteBtnClass = isFavorite
-    ? `${styles.favoriteBtn} ${styles.favoriteBtnActive}`
-    : styles.favoriteBtn;
+  const favoriteBtnClass = isFavorite ? styles.favoriteBtnActive : '';
   const favoriteBtnText = isFavorite ? 'В обраному ★' : 'Додати в обране ☆';
 
   let historySection = null;
@@ -166,65 +168,72 @@ export default function CountryDetails() {
         <Link to={ROUTES.HOME} className={styles.backLink}>
           ← Назад до дашборду
         </Link>
-        <span className={styles.updatedAt}>
+        <Badge variant="default">
           Оновлено: {formatUpdatedDate(country.updated)}
-        </span>
+        </Badge>
       </div>
 
-      <section className={styles.heroCard}>
+      <Card padding="lg" className={styles.heroCard}>
         <div className={styles.heroMain}>
           {flagElement}
           <div className={styles.heroInfo}>
             <h1 className={styles.countryTitle}>{countryName}</h1>
-            <p className={styles.metaText}>Континент: {continent}</p>
+            <div className={styles.metaRow}>
+              <Badge variant="accent">Континент: {continent}</Badge>
+            </div>
           </div>
         </div>
 
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="md"
           className={favoriteBtnClass}
           onClick={handleToggleFavorite}
         >
           {favoriteBtnText}
-        </button>
-      </section>
+        </Button>
+      </Card>
 
       <section className={styles.kpiGrid}>
         <KpiCard
           title="Усього випадків"
           value={formatNumber(country.cases)}
           trend={`+${formatNumber(country.todayCases)} за сьогодні`}
+          trendVariant="accent"
         />
         <KpiCard
           title="Одужало"
           value={formatNumber(country.recovered)}
           trend={`+${formatNumber(country.todayRecovered)} за сьогодні`}
+          trendVariant="success"
         />
         <KpiCard
           title="Смертей"
           value={formatNumber(country.deaths)}
           trend={`+${formatNumber(country.todayDeaths)} за сьогодні`}
+          trendVariant="danger"
         />
         <KpiCard
           title="Активні"
           value={formatNumber(country.active)}
           trend={`Критичних: ${formatNumber(country.critical)}`}
+          trendVariant="default"
         />
       </section>
 
       {historySection}
 
-      <section className={styles.detailsSection}>
+      <Card padding="lg" className={styles.detailsSection}>
         <h2 className={styles.sectionTitle}>Розширені показники</h2>
         <div className={styles.metricsGrid}>
           {extendedMetrics.map((metric) => (
-            <div key={metric.label} className={styles.metricItem}>
+            <Card key={metric.label} padding="md" className={styles.metricItem}>
               <span className={styles.metricLabel}>{metric.label}</span>
               <span className={styles.metricValue}>{metric.value}</span>
-            </div>
+            </Card>
           ))}
         </div>
-      </section>
+      </Card>
     </div>
   );
 }

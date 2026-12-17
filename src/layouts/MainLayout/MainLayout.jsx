@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Outlet } from 'react-router';
 
-import ViewToggle from '@/components/ViewToggle/ViewToggle.jsx';
+import ViewToggle from '@/components/molecules/ViewToggle/ViewToggle.jsx';
 import { ROUTES } from '@/constants/routes.js';
 import { selectThemeMode, toggleTheme } from '@/store/slices/themeSlice.js';
 

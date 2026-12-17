@@ -1,3 +1,5 @@
+import Button from '@/components/atoms/Button/Button.jsx';
+import Card from '@/components/atoms/Card/Card.jsx';
 import { COUNTRY_TABLE_COLUMNS } from '@/constants/table.js';
 import { formatNumber } from '@/helpers/statsHelpers.js';
 
@@ -69,7 +71,7 @@ export default function CountryTable({
   }
 
   return (
-    <div className={styles.tableContainer}>
+    <Card padding="none" className={styles.tableContainer}>
       <div className={styles.tableScroll}>
         <table className={styles.table}>
           <thead>
@@ -93,20 +95,18 @@ export default function CountryTable({
                   sortIcon = sortConfig.direction === 'asc' ? '▲' : '▼';
                 }
 
-                const buttonClass = isActive
-                  ? `${styles.sortBtn} ${styles.activeSort}`
-                  : styles.sortBtn;
-
                 return (
                   <th key={col.key} className={`${styles.th} ${alignClass}`}>
-                    <button
-                      type="button"
-                      className={buttonClass}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      active={isActive}
+                      className={styles.sortBtn}
                       onClick={() => onSort(col.key)}
                     >
                       <span>{col.label}</span>
                       <span className={styles.sortIndicator}>{sortIcon}</span>
-                    </button>
+                    </Button>
                   </th>
                 );
               })}
@@ -127,15 +127,16 @@ export default function CountryTable({
                   onClick={() => handleRowClick(country.country)}
                 >
                   <td className={`${styles.td} ${styles.favoriteCol}`}>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
                       className={starClass}
                       onClick={(event) =>
                         handleFavoriteClick(event, country.country)
                       }
                     >
                       {starSymbol}
-                    </button>
+                    </Button>
                   </td>
                   {COUNTRY_TABLE_COLUMNS.map((col) => {
                     let alignClass = styles.alignLeft;
@@ -160,6 +161,6 @@ export default function CountryTable({
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
   );
 }

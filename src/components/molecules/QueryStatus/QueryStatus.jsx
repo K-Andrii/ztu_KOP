@@ -1,3 +1,7 @@
+import Button from '@/components/atoms/Button/Button.jsx';
+import Card from '@/components/atoms/Card/Card.jsx';
+import Spinner from '@/components/atoms/Spinner/Spinner.jsx';
+
 import styles from './QueryStatus.module.css';
 
 export default function QueryStatus({
@@ -9,24 +13,36 @@ export default function QueryStatus({
 }) {
   if (isLoading) {
     return (
-      <div className={styles.stateBox}>
-        <div className={styles.spinner} />
+      <Card padding="lg" className={styles.stateBox}>
+        <Spinner size="md" />
         <p className={styles.message}>Завантаження статистики країн...</p>
-      </div>
+      </Card>
     );
   }
 
   if (isError) {
+    let retryButton = null;
+    if (onRetry) {
+      retryButton = (
+        <Button
+          variant="primary"
+          size="md"
+          className={styles.retryBtn}
+          onClick={onRetry}
+        >
+          Спробувати знову
+        </Button>
+      );
+    }
+
     return (
-      <div className={`${styles.stateBox} ${styles.errorBox}`}>
+      <Card padding="lg" className={`${styles.stateBox} ${styles.errorBox}`}>
         <p className={styles.errorTitle}>Помилка завантаження даних</p>
         <p className={styles.message}>
           Не вдалося отримати статистику із сервера disease.sh.
         </p>
-        <button type="button" className={styles.retryBtn} onClick={onRetry}>
-          Спробувати знову
-        </button>
-      </div>
+        {retryButton}
+      </Card>
     );
   }
 
@@ -34,9 +50,9 @@ export default function QueryStatus({
     const text = emptyMessage || 'Дані по країнах відсутні.';
 
     return (
-      <div className={styles.stateBox}>
+      <Card padding="lg" className={styles.stateBox}>
         <p className={styles.message}>{text}</p>
-      </div>
+      </Card>
     );
   }
 

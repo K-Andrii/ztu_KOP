@@ -11,6 +11,8 @@ import {
   YAxis,
 } from 'recharts';
 
+import Button from '@/components/atoms/Button/Button.jsx';
+import Card from '@/components/atoms/Card/Card.jsx';
 import { CHART_TYPES, DEFAULT_CHART_TYPE } from '@/constants/chart.js';
 import { formatCompactNumber } from '@/helpers/chartHelpers.js';
 import { formatNumber } from '@/helpers/statsHelpers.js';
@@ -49,12 +51,8 @@ export default function StatsChart({
   const isBar = chartType === CHART_TYPES.BAR;
   const isLine = chartType === CHART_TYPES.LINE;
 
-  const barBtnClass = isBar
-    ? `${styles.typeBtn} ${styles.typeBtnActive}`
-    : styles.typeBtn;
-  const lineBtnClass = isLine
-    ? `${styles.typeBtn} ${styles.typeBtnActive}`
-    : styles.typeBtn;
+  const barVariant = isBar ? 'primary' : 'ghost';
+  const lineVariant = isLine ? 'primary' : 'ghost';
 
   function handleSelectType(nextType) {
     if (onChartTypeChange) {
@@ -157,28 +155,28 @@ export default function StatsChart({
   }
 
   return (
-    <section className={styles.card}>
+    <Card padding="lg" className={styles.card}>
       <div className={styles.header}>
         <h2 className={styles.title}>{title}</h2>
         <div className={styles.switcher}>
-          <button
-            type="button"
-            className={barBtnClass}
+          <Button
+            variant={barVariant}
+            size="sm"
             onClick={() => handleSelectType(CHART_TYPES.BAR)}
           >
             Стовпчиковий
-          </button>
-          <button
-            type="button"
-            className={lineBtnClass}
+          </Button>
+          <Button
+            variant={lineVariant}
+            size="sm"
             onClick={() => handleSelectType(CHART_TYPES.LINE)}
           >
             Лінійний
-          </button>
+          </Button>
         </div>
       </div>
 
       {bodyContent}
-    </section>
+    </Card>
   );
 }

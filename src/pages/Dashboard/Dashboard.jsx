@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import CountryTable from '@/components/CountryTable/CountryTable.jsx';
-import FilterPanel from '@/components/FilterPanel/FilterPanel.jsx';
-import KpiCard from '@/components/KpiCard/KpiCard.jsx';
-import QueryStatus from '@/components/QueryStatus/QueryStatus.jsx';
-import StatsChart from '@/components/StatsChart/StatsChart.jsx';
+import KpiCard from '@/components/molecules/KpiCard/KpiCard.jsx';
+import QueryStatus from '@/components/molecules/QueryStatus/QueryStatus.jsx';
+import CountryTable from '@/components/organisms/CountryTable/CountryTable.jsx';
+import FilterPanel from '@/components/organisms/FilterPanel/FilterPanel.jsx';
+import StatsChart from '@/components/organisms/StatsChart/StatsChart.jsx';
 import {
   TOP_COUNTRIES_LIMIT,
   TOP_COUNTRIES_SERIES,
@@ -160,16 +160,19 @@ export default function Dashboard() {
           title="Усього випадків"
           value={loading ? '...' : kpis.casesValue}
           trend={loading ? 'Завантаження...' : kpis.casesTrend}
+          trendVariant="accent"
         />
         <KpiCard
           title="Одужань"
           value={loading ? '...' : kpis.recoveredValue}
           trend={loading ? 'Завантаження...' : kpis.recoveredTrend}
+          trendVariant="success"
         />
         <KpiCard
           title="Смертей"
           value={loading ? '...' : kpis.deathsValue}
           trend={loading ? 'Завантаження...' : kpis.deathsTrend}
+          trendVariant="danger"
         />
       </section>
 
