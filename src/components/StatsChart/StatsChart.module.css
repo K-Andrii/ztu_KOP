@@ -1,0 +1,86 @@
+.card {
+  width: 100%;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.switcher {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  gap: 4px;
+}
+
+.typeBtn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.typeBtn:hover {
+  color: var(--color-text);
+}
+
+.typeBtnActive {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.typeBtnActive:hover {
+  color: var(--color-accent-contrast);
+}
+
+.chartBody {
+  width: 100%;
+  height: 340px;
+}
+
+.emptyBox {
+  width: 100%;
+  min-height: 220px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
