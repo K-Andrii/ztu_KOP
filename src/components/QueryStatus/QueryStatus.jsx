@@ -1,6 +1,12 @@
 import styles from './QueryStatus.module.css';
 
-export default function QueryStatus({ isLoading, isError, isEmpty, onRetry }) {
+export default function QueryStatus({
+  isLoading,
+  isError,
+  isEmpty,
+  emptyMessage,
+  onRetry,
+}) {
   if (isLoading) {
     return (
       <div className={styles.stateBox}>
@@ -25,9 +31,11 @@ export default function QueryStatus({ isLoading, isError, isEmpty, onRetry }) {
   }
 
   if (isEmpty) {
+    const text = emptyMessage || 'Дані по країнах відсутні.';
+
     return (
       <div className={styles.stateBox}>
-        <p className={styles.message}>Дані по країнах відсутні.</p>
+        <p className={styles.message}>{text}</p>
       </div>
     );
   }
