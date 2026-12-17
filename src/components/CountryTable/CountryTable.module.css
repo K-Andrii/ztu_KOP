@@ -89,6 +89,14 @@
   background-color: var(--color-surface-hover);
 }
 
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover .countryName {
+  color: var(--color-accent);
+}
+
 .td {
   padding: 10px 16px;
   color: var(--color-text);
@@ -123,6 +131,7 @@
 
 .countryName {
   font-weight: 600;
+  transition: color 0.15s ease;
 }
 
 .secondaryCell {

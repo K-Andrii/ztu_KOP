@@ -11,7 +11,10 @@ export const diseaseApi = createApi({
     getCountries: builder.query({
       query: () => API_ENDPOINTS.COUNTRIES,
     }),
+    getCountryByName: builder.query({
+      query: (name) => API_ENDPOINTS.countryByName(name),
+    }),
   }),
 });
 
-export const { useGetCountriesQuery } = diseaseApi;
+export const { useGetCountriesQuery, useGetCountryByNameQuery } = diseaseApi;

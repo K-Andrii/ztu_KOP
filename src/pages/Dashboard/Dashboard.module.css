@@ -1,34 +1,7 @@
-.dashboardWrapper {
-  min-height: 100vh;
-  width: 100%;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  padding: 32px 24px;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
-}
-
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
+.dashboard {
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.heading {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--color-text);
 }
 
 .kpiSection {

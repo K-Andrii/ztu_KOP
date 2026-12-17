@@ -41,7 +41,22 @@ function renderCellContent(country, column) {
   return formatNumber(country?.[column.key]);
 }
 
-export default function CountryTable({ countries, sortConfig, onSort }) {
+export default function CountryTable({
+  countries,
+  sortConfig,
+  onSort,
+  onCountrySelect,
+}) {
+  const rowClass = onCountrySelect
+    ? `${styles.row} ${styles.clickableRow}`
+    : styles.row;
+
+  function handleRowClick(countryName) {
+    if (onCountrySelect) {
+      onCountrySelect(countryName);
+    }
+  }
+
   return (
     <div className={styles.tableContainer}>
       <div className={styles.tableScroll}>
@@ -87,7 +102,11 @@ export default function CountryTable({ countries, sortConfig, onSort }) {
           </thead>
           <tbody>
             {countries.map((country) => (
-              <tr key={country.country} className={styles.row}>
+              <tr
+                key={country.country}
+                className={rowClass}
+                onClick={() => handleRowClick(country.country)}
+              >
                 {COUNTRY_TABLE_COLUMNS.map((col) => {
                   let alignClass = styles.alignLeft;
                   if (col.align === 'right') {

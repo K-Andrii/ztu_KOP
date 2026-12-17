@@ -9,6 +9,20 @@ export function formatNumber(value) {
   return toSafeNumber(value).toLocaleString('uk-UA');
 }
 
+export function formatUpdatedDate(timestamp) {
+  const parsed = Number(timestamp);
+  if (!timestamp || !Number.isFinite(parsed) || parsed <= 0) {
+    return '-';
+  }
+
+  const date = new Date(parsed);
+  if (Number.isNaN(date.getTime())) {
+    return '-';
+  }
+
+  return date.toLocaleString('uk-UA');
+}
+
 export function filterCountries(countries, filters) {
   if (!Array.isArray(countries) || countries.length === 0) {
     return [];
