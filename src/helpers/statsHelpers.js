@@ -1,6 +1,6 @@
 import { DEFAULT_FILTERS } from '@/constants/filters.js';
 
-function toSafeNumber(value) {
+export function toSafeNumber(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;
 }
@@ -23,7 +23,7 @@ export function formatUpdatedDate(timestamp) {
   return date.toLocaleString('uk-UA');
 }
 
-export function filterCountries(countries, filters) {
+export function filterCountries(countries, filters, favorites = []) {
   if (!Array.isArray(countries) || countries.length === 0) {
     return [];
   }
@@ -32,12 +32,18 @@ export function filterCountries(countries, filters) {
     search = DEFAULT_FILTERS.search,
     continent = DEFAULT_FILTERS.continent,
     minCases = DEFAULT_FILTERS.minCases,
+    onlyFavorites = DEFAULT_FILTERS.onlyFavorites,
   } = filters ?? {};
 
   const normalizedSearch = String(search).trim().toLowerCase();
   const minCasesThreshold = toSafeNumber(minCases);
+  const favoriteSet = new Set(Array.isArray(favorites) ? favorites : []);
 
   return countries.filter((item) => {
+    if (onlyFavorites && !favoriteSet.has(item?.country)) {
+      return false;
+    }
+
     if (normalizedSearch) {
       const countryName = String(item?.country ?? '').toLowerCase();
       if (!countryName.includes(normalizedSearch)) {
@@ -65,8 +71,12 @@ export function hasActiveFilters(filters) {
     DEFAULT_FILTERS.continent;
   const minCasesChanged =
     toSafeNumber(filters.minCases) !== DEFAULT_FILTERS.minCases;
+  const favoritesChanged =
+    Boolean(filters.onlyFavorites) !== DEFAULT_FILTERS.onlyFavorites;
 
-  return searchChanged || continentChanged || minCasesChanged;
+  return (
+    searchChanged || continentChanged || minCasesChanged || favoritesChanged
+  );
 }
 
 export function calculateKpis(countries) {

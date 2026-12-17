@@ -1,15 +1,31 @@
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router';
 
-import { useGetCountryByNameQuery } from '@/api/diseaseApi.js';
+import {
+  useGetCountryByNameQuery,
+  useGetCountryHistoryQuery,
+} from '@/api/diseaseApi.js';
 import KpiCard from '@/components/KpiCard/KpiCard.jsx';
 import QueryStatus from '@/components/QueryStatus/QueryStatus.jsx';
+import StatsChart from '@/components/StatsChart/StatsChart.jsx';
+import { HISTORICAL_DAYS, HISTORICAL_SERIES } from '@/constants/chart.js';
 import { ROUTES } from '@/constants/routes.js';
+import { buildHistoricalChartData } from '@/helpers/chartHelpers.js';
 import { formatNumber, formatUpdatedDate } from '@/helpers/statsHelpers.js';
+import { selectChartType, setChartType } from '@/store/slices/chartSlice.js';
+import {
+  selectFavorites,
+  toggleFavorite,
+} from '@/store/slices/favoritesSlice.js';
 
 import styles from './CountryDetails.module.css';
 
 export default function CountryDetails() {
   const { name } = useParams();
+  const dispatch = useDispatch();
+
+  const favorites = useSelector(selectFavorites);
+  const chartType = useSelector(selectChartType);
 
   const {
     data: country,
@@ -19,6 +35,17 @@ export default function CountryDetails() {
     error,
     refetch,
   } = useGetCountryByNameQuery(name, {
+    skip: !name,
+  });
+
+  const {
+    data: historyData,
+    isLoading: isHistoryLoading,
+    isFetching: isHistoryFetching,
+    isError: isHistoryError,
+    error: historyError,
+    refetch: refetchHistory,
+  } = useGetCountryHistoryQuery(name, {
     skip: !name,
   });
 
@@ -63,6 +90,15 @@ export default function CountryDetails() {
   const countryName = country.country || name;
   const continent = country.continent?.trim() || '-';
   const flagUrl = country.countryInfo?.flag;
+  const isFavorite = favorites.includes(countryName);
+
+  function handleToggleFavorite() {
+    dispatch(toggleFavorite(countryName));
+  }
+
+  function handleChartTypeChange(nextType) {
+    dispatch(setChartType(nextType));
+  }
 
   let flagElement = <div className={styles.flagPlaceholder} />;
   if (flagUrl) {
@@ -71,6 +107,31 @@ export default function CountryDetails() {
         src={flagUrl}
         alt={`Прапор ${countryName}`}
         className={styles.flag}
+      />
+    );
+  }
+
+  const favoriteBtnClass = isFavorite
+    ? `${styles.favoriteBtn} ${styles.favoriteBtnActive}`
+    : styles.favoriteBtn;
+  const favoriteBtnText = isFavorite ? 'В обраному ★' : 'Додати в обране ☆';
+
+  let historySection = null;
+  if (isHistoryLoading || isHistoryFetching) {
+    historySection = <QueryStatus isLoading />;
+  } else if (isHistoryError && historyError?.status !== 404) {
+    historySection = <QueryStatus isError onRetry={refetchHistory} />;
+  } else {
+    const historicalChartData = buildHistoricalChartData(historyData);
+    historySection = (
+      <StatsChart
+        title={`Історична динаміка за останні ${HISTORICAL_DAYS} днів`}
+        data={historicalChartData}
+        xKey="date"
+        series={HISTORICAL_SERIES}
+        chartType={chartType}
+        onChartTypeChange={handleChartTypeChange}
+        emptyMessage="Історичні дані для цієї країни відсутні."
       />
     );
   }
@@ -111,11 +172,21 @@ export default function CountryDetails() {
       </div>
 
       <section className={styles.heroCard}>
-        {flagElement}
-        <div className={styles.heroInfo}>
-          <h1 className={styles.countryTitle}>{countryName}</h1>
-          <p className={styles.metaText}>Континент: {continent}</p>
+        <div className={styles.heroMain}>
+          {flagElement}
+          <div className={styles.heroInfo}>
+            <h1 className={styles.countryTitle}>{countryName}</h1>
+            <p className={styles.metaText}>Континент: {continent}</p>
+          </div>
         </div>
+
+        <button
+          type="button"
+          className={favoriteBtnClass}
+          onClick={handleToggleFavorite}
+        >
+          {favoriteBtnText}
+        </button>
       </section>
 
       <section className={styles.kpiGrid}>
@@ -140,6 +211,8 @@ export default function CountryDetails() {
           trend={`Критичних: ${formatNumber(country.critical)}`}
         />
       </section>
+
+      {historySection}
 
       <section className={styles.detailsSection}>
         <h2 className={styles.sectionTitle}>Розширені показники</h2>

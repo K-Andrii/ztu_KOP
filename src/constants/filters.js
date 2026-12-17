@@ -2,6 +2,7 @@ export const DEFAULT_FILTERS = {
   search: '',
   continent: 'All',
   minCases: 0,
+  onlyFavorites: false,
 };
 
 export const DEBOUNCE_DELAY_MS = 400;

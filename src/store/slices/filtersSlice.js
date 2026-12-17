@@ -16,14 +16,22 @@ export const filtersSlice = createSlice({
       const parsed = Number(action.payload);
       state.minCases = Number.isFinite(parsed) ? parsed : 0;
     },
+    setOnlyFavorites(state, action) {
+      state.onlyFavorites = Boolean(action.payload);
+    },
     resetFilters() {
       return DEFAULT_FILTERS;
     },
   },
 });
 
-export const { setSearch, setContinent, setMinCases, resetFilters } =
-  filtersSlice.actions;
+export const {
+  setSearch,
+  setContinent,
+  setMinCases,
+  setOnlyFavorites,
+  resetFilters,
+} = filtersSlice.actions;
 
 export const selectFilters = (state) => state.filters;
 

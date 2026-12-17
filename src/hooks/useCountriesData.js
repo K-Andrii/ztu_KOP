@@ -5,7 +5,7 @@ import {
   sortCountries,
 } from '@/helpers/statsHelpers.js';
 
-export function useCountriesData({ filters, sortConfig } = {}) {
+export function useCountriesData({ filters, favorites = [], sortConfig } = {}) {
   const {
     data: countries = [],
     isLoading,
@@ -13,7 +13,7 @@ export function useCountriesData({ filters, sortConfig } = {}) {
     refetch,
   } = useGetCountriesQuery();
 
-  const filteredCountries = filterCountries(countries, filters);
+  const filteredCountries = filterCountries(countries, filters, favorites);
   const sortedCountries = sortCountries(filteredCountries, sortConfig);
   const kpis = calculateKpis(filteredCountries);
 

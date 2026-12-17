@@ -7,17 +7,29 @@ import CountryTable from '@/components/CountryTable/CountryTable.jsx';
 import FilterPanel from '@/components/FilterPanel/FilterPanel.jsx';
 import KpiCard from '@/components/KpiCard/KpiCard.jsx';
 import QueryStatus from '@/components/QueryStatus/QueryStatus.jsx';
+import StatsChart from '@/components/StatsChart/StatsChart.jsx';
+import {
+  TOP_COUNTRIES_LIMIT,
+  TOP_COUNTRIES_SERIES,
+} from '@/constants/chart.js';
 import { DEBOUNCE_DELAY_MS } from '@/constants/filters.js';
 import { getCountryPath } from '@/constants/routes.js';
 import { DEFAULT_SORT_CONFIG } from '@/constants/table.js';
+import { buildTopCountriesChartData } from '@/helpers/chartHelpers.js';
 import { getNextSortConfig, hasActiveFilters } from '@/helpers/statsHelpers.js';
 import { useCountriesData } from '@/hooks/useCountriesData.js';
 import { useDebounce } from '@/hooks/useDebounce.js';
+import { selectChartType, setChartType } from '@/store/slices/chartSlice.js';
+import {
+  selectFavorites,
+  toggleFavorite,
+} from '@/store/slices/favoritesSlice.js';
 import {
   resetFilters,
   selectFilters,
   setContinent,
   setMinCases,
+  setOnlyFavorites,
   setSearch,
 } from '@/store/slices/filtersSlice.js';
 
@@ -26,7 +38,10 @@ import styles from './Dashboard.module.css';
 export default function Dashboard() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
   const filters = useSelector(selectFilters);
+  const favorites = useSelector(selectFavorites);
+  const chartType = useSelector(selectChartType);
 
   const [sortConfig, setSortConfig] = useState(DEFAULT_SORT_CONFIG);
 
@@ -47,6 +62,7 @@ export default function Dashboard() {
     refetch,
   } = useCountriesData({
     filters: activeFilters,
+    favorites,
     sortConfig,
   });
 
@@ -58,6 +74,10 @@ export default function Dashboard() {
     if (countryName) {
       navigate(getCountryPath(countryName));
     }
+  }
+
+  function handleToggleFavorite(countryName) {
+    dispatch(toggleFavorite(countryName));
   }
 
   function handleSearchChange(value) {
@@ -72,11 +92,23 @@ export default function Dashboard() {
     dispatch(setMinCases(value));
   }
 
+  function handleOnlyFavoritesChange(checked) {
+    dispatch(setOnlyFavorites(checked));
+  }
+
   function handleResetFilters() {
     dispatch(resetFilters());
   }
 
+  function handleChartTypeChange(nextType) {
+    dispatch(setChartType(nextType));
+  }
+
   const canReset = hasActiveFilters(filters);
+  const topChartData = buildTopCountriesChartData(
+    countries,
+    TOP_COUNTRIES_LIMIT,
+  );
 
   let emptyMessage = 'Дані по країнах відсутні.';
   if (totalCount > 0 && hasActiveFilters(activeFilters)) {
@@ -86,9 +118,11 @@ export default function Dashboard() {
   let tableContent = (
     <CountryTable
       countries={countries}
+      favorites={favorites}
       sortConfig={sortConfig}
       onSort={handleSort}
       onCountrySelect={handleCountrySelect}
+      onToggleFavorite={handleToggleFavorite}
     />
   );
 
@@ -100,6 +134,21 @@ export default function Dashboard() {
         isEmpty={isEmpty}
         emptyMessage={emptyMessage}
         onRetry={refetch}
+      />
+    );
+  }
+
+  let chartSection = null;
+  if (!loading && !error) {
+    chartSection = (
+      <StatsChart
+        title="Топ-10 країн за кількістю випадків"
+        data={topChartData}
+        xKey="name"
+        series={TOP_COUNTRIES_SERIES}
+        chartType={chartType}
+        onChartTypeChange={handleChartTypeChange}
+        emptyMessage="Немає даних для побудови графіка за поточними фільтрами."
       />
     );
   }
@@ -128,12 +177,16 @@ export default function Dashboard() {
         filters={filters}
         filteredCount={filteredCount}
         totalCount={totalCount}
+        favoritesCount={favorites.length}
         canReset={canReset}
         onSearchChange={handleSearchChange}
         onContinentChange={handleContinentChange}
         onMinCasesChange={handleMinCasesChange}
+        onOnlyFavoritesChange={handleOnlyFavoritesChange}
         onReset={handleResetFilters}
       />
+
+      {chartSection}
 
       <section className={styles.tableSection}>{tableContent}</section>
     </div>

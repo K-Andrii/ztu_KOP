@@ -47,6 +47,14 @@
   background-color: var(--color-surface);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.heroMain {
+  display: flex;
+  align-items: center;
   gap: 20px;
   flex-wrap: wrap;
 }
@@ -84,6 +92,31 @@
 .metaText {
   font-size: 15px;
   color: var(--color-text-secondary);
+}
+
+.favoriteBtn {
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.favoriteBtn:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-warning);
+}
+
+.favoriteBtnActive {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
 }
 
 .kpiGrid {

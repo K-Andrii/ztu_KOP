@@ -43,10 +43,14 @@ function renderCellContent(country, column) {
 
 export default function CountryTable({
   countries,
+  favorites = [],
   sortConfig,
   onSort,
   onCountrySelect,
+  onToggleFavorite,
 }) {
+  const favoriteSet = new Set(Array.isArray(favorites) ? favorites : []);
+
   const rowClass = onCountrySelect
     ? `${styles.row} ${styles.clickableRow}`
     : styles.row;
@@ -57,12 +61,20 @@ export default function CountryTable({
     }
   }
 
+  function handleFavoriteClick(event, countryName) {
+    event.stopPropagation();
+    if (onToggleFavorite) {
+      onToggleFavorite(countryName);
+    }
+  }
+
   return (
     <div className={styles.tableContainer}>
       <div className={styles.tableScroll}>
         <table className={styles.table}>
           <thead>
             <tr>
+              <th className={`${styles.th} ${styles.favoriteCol}`}>★</th>
               {COUNTRY_TABLE_COLUMNS.map((col) => {
                 const isActive = sortConfig.key === col.key;
                 const alignClass =
@@ -101,31 +113,50 @@ export default function CountryTable({
             </tr>
           </thead>
           <tbody>
-            {countries.map((country) => (
-              <tr
-                key={country.country}
-                className={rowClass}
-                onClick={() => handleRowClick(country.country)}
-              >
-                {COUNTRY_TABLE_COLUMNS.map((col) => {
-                  let alignClass = styles.alignLeft;
-                  if (col.align === 'right') {
-                    alignClass = styles.alignRight;
-                  }
+            {countries.map((country) => {
+              const isFavorite = favoriteSet.has(country.country);
+              const starClass = isFavorite
+                ? `${styles.favoriteBtn} ${styles.favoriteActive}`
+                : styles.favoriteBtn;
+              const starSymbol = isFavorite ? '★' : '☆';
 
-                  const typeClass = CELL_TYPE_CLASS[col.type] ?? '';
-
-                  return (
-                    <td
-                      key={col.key}
-                      className={`${styles.td} ${alignClass} ${typeClass}`.trim()}
+              return (
+                <tr
+                  key={country.country}
+                  className={rowClass}
+                  onClick={() => handleRowClick(country.country)}
+                >
+                  <td className={`${styles.td} ${styles.favoriteCol}`}>
+                    <button
+                      type="button"
+                      className={starClass}
+                      onClick={(event) =>
+                        handleFavoriteClick(event, country.country)
+                      }
                     >
-                      {renderCellContent(country, col)}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
+                      {starSymbol}
+                    </button>
+                  </td>
+                  {COUNTRY_TABLE_COLUMNS.map((col) => {
+                    let alignClass = styles.alignLeft;
+                    if (col.align === 'right') {
+                      alignClass = styles.alignRight;
+                    }
+
+                    const typeClass = CELL_TYPE_CLASS[col.type] ?? '';
+
+                    return (
+                      <td
+                        key={col.key}
+                        className={`${styles.td} ${alignClass} ${typeClass}`.trim()}
+                      >
+                        {renderCellContent(country, col)}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

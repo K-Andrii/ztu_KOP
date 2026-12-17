@@ -6,12 +6,19 @@ export default function FilterPanel({
   filters,
   filteredCount,
   totalCount,
+  favoritesCount = 0,
   canReset,
   onSearchChange,
   onContinentChange,
   onMinCasesChange,
+  onOnlyFavoritesChange,
   onReset,
 }) {
+  let favoritesLabel = 'Тільки обране';
+  if (favoritesCount > 0) {
+    favoritesLabel = `Тільки обране (${favoritesCount})`;
+  }
+
   return (
     <section className={styles.panel}>
       <div className={styles.controls}>
@@ -67,10 +74,23 @@ export default function FilterPanel({
       </div>
 
       <div className={styles.footer}>
-        <p className={styles.counter}>
-          Знайдено: <strong>{filteredCount}</strong> із{' '}
-          <strong>{totalCount}</strong>
-        </p>
+        <div className={styles.footerLeft}>
+          <p className={styles.counter}>
+            Знайдено: <strong>{filteredCount}</strong> із{' '}
+            <strong>{totalCount}</strong>
+          </p>
+
+          <label htmlFor="only-favorites-filter" className={styles.checkboxRow}>
+            <input
+              id="only-favorites-filter"
+              type="checkbox"
+              className={styles.checkbox}
+              checked={Boolean(filters.onlyFavorites)}
+              onChange={(event) => onOnlyFavoritesChange(event.target.checked)}
+            />
+            <span>{favoritesLabel}</span>
+          </label>
+        </div>
 
         <button
           type="button"

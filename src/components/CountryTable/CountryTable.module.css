@@ -41,6 +41,40 @@
   text-align: right;
 }
 
+.favoriteCol {
+  width: 48px;
+  padding-left: 12px;
+  padding-right: 8px;
+  text-align: center;
+}
+
+.favoriteBtn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.favoriteBtn:hover {
+  color: var(--color-warning);
+  transform: scale(1.12);
+}
+
+.favoriteActive {
+  color: var(--color-warning);
+}
+
 .sortBtn {
   display: inline-flex;
   align-items: center;
