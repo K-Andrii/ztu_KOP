@@ -10,7 +10,7 @@ import globals from 'globals';
 
 export default [
   // Ігнорування артефактів збірки
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'node_modules', 'storybook-static'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -85,6 +85,12 @@ export default [
         },
       ],
       'simple-import-sort/exports': 'off',
+    },
+  },
+  {
+    files: ['**/*.stories.{js,jsx}', '.storybook/**/*.{js,jsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 ];

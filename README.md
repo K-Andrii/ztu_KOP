@@ -9,23 +9,25 @@
 - `lab2` — інтеграція з API (Redux Toolkit + RTK Query), таблиця, сортування, живі KPI
 - `lab3` — панель фільтрів, власні хуки (`useDebounce`, `useCountriesData`), стан фільтрів у Redux
 - `lab4` — роутинг (React Router), дрілдаун на сторінку деталей, глобальна тема в Redux
-- `lab5` — обране, графіки Recharts (головна + історія по днях), перемикач типу графіка в Redux *(поточна)*
+- `lab5` — обране, графіки Recharts (головна + історія по днях), перемикач типу графіка в Redux
+- `lab6` — дизайн-токени, Atomic Design, UI-бібліотека та Storybook *(поточна)*
 
-## Що реалізовано (ЛР5)
+## Що реалізовано (ЛР6)
 
-- Додано Redux-слайси `favoritesSlice` (обрані країни) та `chartSlice` (тип графіка `bar` / `line`) як єдине джерело
-  істини.
-- Реалізовано додавання/видалення в «Обране» синхронно в таблиці (зі `stopPropagation`) та на сторінці деталей, плюс
-  фільтр «Тільки обране» у `FilterPanel`.
-- Створено перевикористовуваний графічний віджет `StatsChart` на **Recharts** із перемиканням між стовпчиковим і
-  лінійним графіком.
-- На головній графік візуалізує Топ-10 країн і реагує на активні фільтри з Redux; на `CountryDetails` додано історичну
-  динаміку за 30 днів (`getCountryHistory`).
+- Винесено дизайн-токени (кольори світлої/темної тем, типографіка, відступи, радіуси, тіні) у `src/styles/tokens.css`.
+- Реалізовано 7 базових UI-компонентів (`Badge`, `Button`, `Card`, `Checkbox`, `Input`, `Select`, `Spinner`) і
+  реорганізовано проєкт за **Atomic Design** (`atoms/`, `molecules/`, `organisms/`).
+- Усі сторінки та `MainLayout` переведено на компоненти цієї бібліотеки зі збереженням функціональності ЛР1–ЛР5.
+- Налаштовано **Storybook 11** (`@storybook/react-vite`) із перемиканням світлої/темної теми в тулбарі (`data-theme`) та
+  CSF 3 сторісами (`autodocs`, `argTypes`) для всіх 7 атомів і 4 молекул.
 
 ## Запуск
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run lint     # перевірка ESLint
-npm run build    # продакшн-збірка
+npm run dev              # дашборд: http://localhost:3000
+npm run storybook        # Storybook: http://localhost:6006
+npm run lint             # перевірка ESLint
+npm run build            # продакшн-збірка
+npm run build-storybook  # статична збірка Storybook
+```
