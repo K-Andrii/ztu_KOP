@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
+import { useGetCountriesQuery } from '@/api/diseaseApi.js';
 import CountryTable from '@/components/CountryTable/CountryTable.jsx';
 import KpiCard from '@/components/KpiCard/KpiCard.jsx';
 import QueryStatus from '@/components/QueryStatus/QueryStatus.jsx';
 import ViewToggle from '@/components/ViewToggle/ViewToggle.jsx';
-import { useGetCountriesQuery } from '@/store/api/diseaseApi.js';
 
 import styles from './Dashboard.module.css';
 
@@ -14,8 +14,6 @@ export default function Dashboard() {
     key: 'cases',
     direction: 'desc',
   });
-
-  // Отримання даних країн через RTK Query
   const {
     data: countries = [],
     isLoading,

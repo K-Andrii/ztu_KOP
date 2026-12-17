@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import { diseaseApi } from '@/store/api/diseaseApi.js';
+import { diseaseApi } from '@/api/diseaseApi.js';
 
 export const store = configureStore({
   reducer: {
