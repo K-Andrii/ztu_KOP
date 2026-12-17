@@ -9,12 +9,15 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
 
 export default [
-  // ігнорування збірки
+  // Ігнорування артефактів збірки
   { ignores: ['dist', 'node_modules'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
       parserOptions: {
         ecmaFeatures: { jsx: true },
         sourceType: 'module',
@@ -29,21 +32,21 @@ export default [
       prettier: prettierPlugin,
     },
     rules: {
-      // базові
       ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       ...prettierConfig.rules,
 
-      // форматування
+      // Форматування коду
       'prettier/prettier': [
         'error',
         {
           singleQuote: true,
           semi: true,
+          endOfLine: 'auto',
         },
       ],
 
-      // для команди
+      // Якість коду та React-правила
       'no-unused-vars': 'warn',
       'no-undef': 'error',
       eqeqeq: 'error',
@@ -56,18 +59,22 @@ export default [
       'react/jsx-no-useless-fragment': 'warn',
       'react/no-array-index-key': 'error',
       'react/jsx-key': 'error',
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowConstantExport: true },
+      ],
       'react-hooks/exhaustive-deps': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/set-state-in-effect': 'off',
 
-      // сортування імпортів
+      // Сортування імпортів
       'simple-import-sort/imports': [
         'warn',
         {
           groups: [
             ['^\\u0000'],
             ['^node:'],
-            ['^react$', '^react-dom$'],
+            ['^react$', '^react-dom(/|$)'],
             ['^@?\\w'],
             ['^@/'],
             ['^~/'],

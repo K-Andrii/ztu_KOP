@@ -1,13 +1,15 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
+import { API_BASE_URL, API_ENDPOINTS } from '@/constants/api.js';
+
 export const diseaseApi = createApi({
   reducerPath: 'diseaseApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://disease.sh/v3/covid-19/',
+    baseUrl: API_BASE_URL,
   }),
   endpoints: (builder) => ({
     getCountries: builder.query({
-      query: () => '/countries',
+      query: () => API_ENDPOINTS.COUNTRIES,
     }),
   }),
 });

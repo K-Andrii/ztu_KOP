@@ -1,6 +1,5 @@
 import styles from './QueryStatus.module.css';
 
-// Відображення станів запиту (завантаження, помилка, порожній список)
 export default function QueryStatus({ isLoading, isError, isEmpty, onRetry }) {
   if (isLoading) {
     return (

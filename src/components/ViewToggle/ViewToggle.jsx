@@ -1,9 +1,14 @@
 import styles from './ViewToggle.module.css';
 
-export default function Toggle({ isDark, onToggle }) {
+export default function ViewToggle({ isDark, onToggle }) {
   return (
-    <button className={styles.toggleBtn} onClick={onToggle}>
-      {isDark ? 'light mode' : 'dark mode'}
+    <button
+      type="button"
+      className={styles.toggleBtn}
+      aria-pressed={isDark}
+      onClick={onToggle}
+    >
+      {isDark ? 'Світла тема' : 'Темна тема'}
     </button>
   );
 }
