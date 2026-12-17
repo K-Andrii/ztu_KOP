@@ -14,18 +14,21 @@ function renderCellContent(country, column) {
     const countryName = country?.country || '-';
     const flagUrl = country?.countryInfo?.flag;
 
+    let flagElement = <span className={styles.flagPlaceholder} />;
+    if (flagUrl) {
+      flagElement = (
+        <img
+          src={flagUrl}
+          alt={`Прапор ${countryName}`}
+          className={styles.flag}
+          loading="lazy"
+        />
+      );
+    }
+
     return (
       <div className={styles.countryCell}>
-        {flagUrl ? (
-          <img
-            src={flagUrl}
-            alt={`Прапор ${countryName}`}
-            className={styles.flag}
-            loading="lazy"
-          />
-        ) : (
-          <span className={styles.flagPlaceholder} aria-hidden="true" />
-        )}
+        {flagElement}
         <span className={styles.countryName}>{countryName}</span>
       </div>
     );
@@ -52,42 +55,30 @@ export default function CountryTable({ countries, sortConfig, onSort }) {
 
                 if (!col.sortable) {
                   return (
-                    <th
-                      key={col.key}
-                      scope="col"
-                      className={`${styles.th} ${alignClass}`}
-                    >
+                    <th key={col.key} className={`${styles.th} ${alignClass}`}>
                       {col.label}
                     </th>
                   );
                 }
 
-                const ariaSort = isActive
-                  ? sortConfig.direction === 'asc'
-                    ? 'ascending'
-                    : 'descending'
-                  : 'none';
+                let sortIcon = '↕';
+                if (isActive) {
+                  sortIcon = sortConfig.direction === 'asc' ? '▲' : '▼';
+                }
+
+                const buttonClass = isActive
+                  ? `${styles.sortBtn} ${styles.activeSort}`
+                  : styles.sortBtn;
 
                 return (
-                  <th
-                    key={col.key}
-                    scope="col"
-                    aria-sort={ariaSort}
-                    className={`${styles.th} ${alignClass}`}
-                  >
+                  <th key={col.key} className={`${styles.th} ${alignClass}`}>
                     <button
                       type="button"
-                      className={`${styles.sortBtn} ${isActive ? styles.activeSort : ''}`}
+                      className={buttonClass}
                       onClick={() => onSort(col.key)}
                     >
                       <span>{col.label}</span>
-                      <span className={styles.sortIndicator} aria-hidden="true">
-                        {isActive
-                          ? sortConfig.direction === 'asc'
-                            ? '▲'
-                            : '▼'
-                          : '↕'}
-                      </span>
+                      <span className={styles.sortIndicator}>{sortIcon}</span>
                     </button>
                   </th>
                 );
@@ -98,10 +89,11 @@ export default function CountryTable({ countries, sortConfig, onSort }) {
             {countries.map((country) => (
               <tr key={country.country} className={styles.row}>
                 {COUNTRY_TABLE_COLUMNS.map((col) => {
-                  const alignClass =
-                    col.align === 'right'
-                      ? styles.alignRight
-                      : styles.alignLeft;
+                  let alignClass = styles.alignLeft;
+                  if (col.align === 'right') {
+                    alignClass = styles.alignRight;
+                  }
+
                   const typeClass = CELL_TYPE_CLASS[col.type] ?? '';
 
                   return (

@@ -37,6 +37,25 @@ export default function Dashboard() {
   const sortedCountries = sortCountries(countries, sortConfig);
   const isEmpty = !isLoading && !isError && sortedCountries.length === 0;
 
+  let tableContent = (
+    <CountryTable
+      countries={sortedCountries}
+      sortConfig={sortConfig}
+      onSort={handleSort}
+    />
+  );
+
+  if (isLoading || isError || isEmpty) {
+    tableContent = (
+      <QueryStatus
+        isLoading={isLoading}
+        isError={isError}
+        isEmpty={isEmpty}
+        onRetry={refetch}
+      />
+    );
+  }
+
   return (
     <div
       className={styles.dashboardWrapper}
@@ -48,7 +67,7 @@ export default function Dashboard() {
           <ViewToggle isDark={isDarkTheme} onToggle={handleToggleTheme} />
         </header>
 
-        <section className={styles.kpiSection} aria-label="Загальні показники">
+        <section className={styles.kpiSection}>
           <KpiCard
             title="Усього випадків"
             value={isLoading ? '...' : kpis.casesValue}
@@ -66,22 +85,7 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className={styles.tableSection} aria-label="Статистика країн">
-          {isLoading || isError || isEmpty ? (
-            <QueryStatus
-              isLoading={isLoading}
-              isError={isError}
-              isEmpty={isEmpty}
-              onRetry={refetch}
-            />
-          ) : (
-            <CountryTable
-              countries={sortedCountries}
-              sortConfig={sortConfig}
-              onSort={handleSort}
-            />
-          )}
-        </section>
+        <section className={styles.tableSection}>{tableContent}</section>
       </div>
     </div>
   );

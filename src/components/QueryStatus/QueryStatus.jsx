@@ -3,8 +3,8 @@ import styles from './QueryStatus.module.css';
 export default function QueryStatus({ isLoading, isError, isEmpty, onRetry }) {
   if (isLoading) {
     return (
-      <div className={styles.stateBox} role="status">
-        <div className={styles.spinner} aria-hidden="true" />
+      <div className={styles.stateBox}>
+        <div className={styles.spinner} />
         <p className={styles.message}>Завантаження статистики країн...</p>
       </div>
     );
@@ -12,7 +12,7 @@ export default function QueryStatus({ isLoading, isError, isEmpty, onRetry }) {
 
   if (isError) {
     return (
-      <div className={`${styles.stateBox} ${styles.errorBox}`} role="alert">
+      <div className={`${styles.stateBox} ${styles.errorBox}`}>
         <p className={styles.errorTitle}>Помилка завантаження даних</p>
         <p className={styles.message}>
           Не вдалося отримати статистику із сервера disease.sh.

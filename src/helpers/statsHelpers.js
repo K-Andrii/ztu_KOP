@@ -20,15 +20,13 @@ export function calculateKpis(countries) {
     { cases: 0, todayCases: 0, recovered: 0, deaths: 0 },
   );
 
-  const recoveryRate =
-    totals.cases > 0
-      ? ((totals.recovered / totals.cases) * 100).toFixed(1)
-      : '0.0';
+  let recoveryRate = '0.0';
+  let fatalityRate = '0.00';
 
-  const fatalityRate =
-    totals.cases > 0
-      ? ((totals.deaths / totals.cases) * 100).toFixed(2)
-      : '0.00';
+  if (totals.cases > 0) {
+    recoveryRate = ((totals.recovered / totals.cases) * 100).toFixed(1);
+    fatalityRate = ((totals.deaths / totals.cases) * 100).toFixed(2);
+  }
 
   return {
     totals,
